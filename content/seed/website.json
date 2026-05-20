@@ -1,0 +1,51 @@
+[
+  {
+    "id": "website-main-intro",
+    "name": "main-intro",
+    "description": "Goenka Lab accelerates genomic data analysis and bioinformatics workflows through co-designed hardware architectures and algorithms. As sequencing technologies generate data at an unprecedented rate, conventional computing systems struggle to keep pace.\n\nThe lab builds vertically integrated systems, from specialized algorithms to silicon designs, that make genome analysis faster, more energy efficient, and practical across datacenters and the edge."
+  },
+  {
+    "id": "website-main-join-us",
+    "name": "main-join-us",
+    "description": "We are looking for motivated Ph.D. students, postdocs, and undergraduate researchers interested in computer systems for genomics."
+  },
+  {
+    "id": "website-main-group-photo",
+    "name": "main-group-photo",
+    "files": "https://storage.googleapis.com/lab-website/lab.jpg"
+  },
+  {
+    "id": "website-research-intro",
+    "name": "research-intro",
+    "title": "Research & Tools",
+    "description": "We build specialized hardware and co-designed algorithms to solve the most pressing computational bottlenecks in modern genomics, and release open-source tools and systems to support the broader community."
+  },
+  {
+    "id": "website-publication-intro",
+    "name": "publication-intro",
+    "title": "Selected Publications",
+    "description": "Recent work published in top-tier computer architecture and bioinformatics venues."
+  },
+  {
+    "id": "website-people-intro",
+    "name": "people-intro",
+    "title": "Team",
+    "description": "Researchers, students, collaborators, and alumni associated with Goenka Lab."
+  },
+  {
+    "id": "website-teaching-intro",
+    "name": "teaching-intro",
+    "title": "Teaching",
+    "description": "Courses in computer architecture, parallel systems, and specialized computing."
+  },
+  {
+    "id": "website-news-intro",
+    "name": "news-intro",
+    "title": "Latest News"
+  },
+  {
+    "id": "website-apply-intro",
+    "name": "apply-intro",
+    "title": "Information for Prospective Students"
+  }
+]

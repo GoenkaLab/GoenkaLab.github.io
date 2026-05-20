@@ -1,0 +1,32 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { useLabSettings } from "./LabSettingsProvider";
+import { Sidebar } from "./Sidebar";
+import { TopBar } from "./TopBar";
+import { MobileTopBar } from "./MobileTopBar";
+
+export function LayoutShell({ children }: { children: ReactNode }) {
+  const { navLayout } = useLabSettings();
+  const isTopBar = navLayout === "topbar";
+  const shellClassName = [
+    "min-h-screen flex flex-col",
+    !isTopBar && "md:flex-row",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const mainClassName = isTopBar
+    ? "flex-1 min-h-screen pt-16"
+    : "flex-1 sm:ml-[var(--sidebar-width)] min-h-screen pt-16 md:pt-0";
+
+  return (
+    <div className={shellClassName} data-nav-layout={navLayout}>
+      {isTopBar ? <TopBar /> : <Sidebar />}
+      <MobileTopBar />
+
+      <main className={mainClassName}>
+        <div className="main-container main-container-page mx-auto px-4 md:px-8">{children}</div>
+      </main>
+    </div>
+  );
+}

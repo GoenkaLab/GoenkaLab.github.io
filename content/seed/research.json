@@ -1,0 +1,34 @@
+[
+  {
+    "id": "rapid-genomic-analysis",
+    "name": "Rapid Genomics",
+    "title": "Rapid genomic analysis systems",
+    "status": "active",
+    "description": "Computational pipelines for fast sequencing, alignment, variant calling, and prioritization in clinical genomics."
+  },
+  {
+    "id": "whole-genome-alignment",
+    "name": "Genome Alignment",
+    "title": "Scalable whole-genome alignment",
+    "status": "completed",
+    "description": "Algorithms and accelerators for sensitive comparative genomics at whole-genome scale."
+  },
+  {
+    "id": "accelerator-architecture",
+    "name": "Accelerators",
+    "title": "Domain-specific accelerator architecture",
+    "status": "completed",
+    "description": "FPGA, ASIC, GPU, and memory-system designs tuned for genomics workloads.",
+    "language": ["Hardware", "Systems"],
+    "featured": true
+  },
+  {
+    "id": "bioinformatics-toolchains",
+    "name": "Toolchains",
+    "title": "Programmable bioinformatics toolchains",
+    "status": "completed",
+    "description": "Programming models and compiler-supported workflows for portable, high-performance sequence analysis.",
+    "language": ["Compilers", "HPC"],
+    "featured": false
+  }
+]

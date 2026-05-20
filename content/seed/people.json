@@ -1,0 +1,24 @@
+[
+  {
+    "id": "principal-investigator",
+    "name": "Principal Investigator",
+    "status": "current",
+    "position": "pi",
+    "bio": "Leads research on architecture-aware systems for genomic data analysis."
+  },
+  {
+    "id": "doctoral-researcher",
+    "name": "Doctoral Researcher",
+    "status": "current",
+    "position": "phd",
+    "bio": "Studies specialized computing systems for bioinformatics workloads."
+  },
+  {
+    "id": "undergraduate-researcher",
+    "name": "Undergraduate Researcher",
+    "status": "current",
+    "position": "undergrad",
+    "graduation": "Independent Work",
+    "bio": "Contributes to prototype systems and performance studies."
+  }
+]

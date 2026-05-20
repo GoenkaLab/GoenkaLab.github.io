@@ -1,0 +1,18 @@
+[
+  {
+    "id": "course-domain-specific-architecture",
+    "code": "ECE 000",
+    "title": "Domain-specific computer systems architecture",
+    "term": "Spring 2026",
+    "level": ["undergraduate", "graduate"],
+    "description": "Architectures, algorithms, and programming models for specialized computing systems."
+  },
+  {
+    "id": "course-parallel-systems",
+    "code": "ECE 001",
+    "title": "Parallel computing systems",
+    "term": "Fall 2025",
+    "level": ["graduate"],
+    "description": "Principles of parallel hardware, software efficiency, scalability, and performance analysis."
+  }
+]

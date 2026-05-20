@@ -1,0 +1,26 @@
+[
+  {
+    "id": "publication-2026-systems-overview",
+    "title": "Architecture-aware systems for genomic analysis",
+    "authors": [
+      { "name": "Principal Investigator", "isLabMember": true },
+      { "name": "Doctoral Researcher", "isLabMember": true }
+    ],
+    "venue": "Lab Research Overview",
+    "year": 2026,
+    "featured": true,
+    "description": "A concise overview of computing-system methods for high-throughput genomic analysis."
+  },
+  {
+    "id": "publication-2025-co-design-note",
+    "title": "Hardware-software co-design for bioinformatics pipelines",
+    "authors": [
+      { "name": "Principal Investigator", "isLabMember": true },
+      { "name": "Research Collaborator", "isLabMember": false }
+    ],
+    "venue": "Systems Research Note",
+    "year": 2025,
+    "featured": false,
+    "description": "A summary of co-designed algorithms, hardware targets, and execution strategies for sequence analysis."
+  }
+]
