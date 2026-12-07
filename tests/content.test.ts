@@ -87,15 +87,19 @@ describe('seed content', () => {
     })
   })
 
-  it('links projects and papers only to known research directions', () => {
+  it('links projects to known directions and papers to known projects', () => {
     const directions = getDirections()
     const directionIds = new Set(directions.map((direction) => direction.id))
+    const projectIds = new Set(getResearch().map((project) => project.id))
     directions.forEach((direction) => {
       expect(direction.name).toBeTruthy()
       expectUrl(direction.hero)
     })
-    ;[...getResearch(), ...getPublications()].forEach((item) => {
-      item.directions?.forEach((id) => expect(directionIds).toContain(id))
+    getResearch().forEach((project) => {
+      project.directions?.forEach((id) => expect(directionIds).toContain(id))
+    })
+    getPublications().forEach((paper) => {
+      paper.research?.forEach((id) => expect(projectIds).toContain(id))
     })
   })
 

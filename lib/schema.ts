@@ -206,8 +206,9 @@ export const SCHEMAS = {
         acceptedTypes: ["url", "rich_text", "title"],
         optional: true,
       },
-      directions: {
-        aliases: ["Direction", "Directions"],
+      // Research projects this paper belongs to; the Research page lists it under them.
+      research: {
+        aliases: ["Research", "Research Project"],
         type: "multi_select",
         acceptedTypes: ["relation", "multi_select", "select", "rich_text"],
         optional: true,

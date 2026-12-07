@@ -5,10 +5,14 @@ import { ExpandableText } from "./ExpandableText";
 import { ExternalLink } from "./ExternalLink";
 import { MarkdownText, normalizeImageSrc } from "./MarkdownText";
 
+export interface DirectionProject {
+  project: Research;
+  papers: Publication[];
+}
+
 interface DirectionCardProps {
   direction: Direction;
-  projects: Research[];
-  papers: Publication[];
+  projects: DirectionProject[];
 }
 
 const projectLinkItems = [
@@ -32,38 +36,33 @@ function paperHref(paper: Publication): string | undefined {
   return paper.doi || paper.pdf || paper.website || paper.project;
 }
 
-// Builds the text shown when the card is expanded: summary, each project in full, then the papers.
-function expandedMarkdown(direction: Direction, projects: Research[], papers: Publication[]): string {
+function paperLine(paper: Publication): string {
+  const href = paperHref(paper);
+  const title = href ? `[${paper.title}](${href})` : paper.title;
+  const venue = [paper.venue, paper.year].filter(Boolean).join(" ");
+  return venue ? `- ${title} · ${venue}` : `- ${title}`;
+}
+
+// Builds the text shown when the card is expanded: the summary, then each project with its own papers.
+function expandedMarkdown(direction: Direction, projects: DirectionProject[]): string {
   const parts: string[] = [];
   if (direction.summary) parts.push(direction.summary);
   if (direction.now) parts.push(`**Now:** ${direction.now}`);
 
-  for (const project of projects) {
+  for (const { project, papers } of projects) {
     parts.push(`### ${[project.name, project.title].filter(Boolean).join(": ")}`);
     const body = project.details || project.description;
     if (body) parts.push(body);
-    const links = projectLinks(project);
+    // The papers list already links the paper, so skip the separate Paper link.
+    const links = projectLinks(project).filter(({ label }) => !(papers.length && label === "Paper"));
     if (links.length) parts.push(links.map(({ href, label }) => `[${label}](${href})`).join(" · "));
-  }
-
-  if (papers.length) {
-    parts.push("### Papers");
-    parts.push(
-      papers
-        .map((paper) => {
-          const href = paperHref(paper);
-          const title = href ? `[${paper.title}](${href})` : paper.title;
-          const venue = [paper.venue, paper.year].filter(Boolean).join(" ");
-          return venue ? `- ${title} · ${venue}` : `- ${title}`;
-        })
-        .join("\n"),
-    );
+    if (papers.length) parts.push(papers.map(paperLine).join("\n"));
   }
 
   return parts.join("\n\n");
 }
 
-export function DirectionCard({ direction, projects, papers }: DirectionCardProps) {
+export function DirectionCard({ direction, projects }: DirectionCardProps) {
   const heroSrc = normalizeImageSrc(direction.hero);
   const summary = direction.summary || "";
 
@@ -89,7 +88,7 @@ export function DirectionCard({ direction, projects, papers }: DirectionCardProp
           <h2 className="mb-3 text-2xl font-semibold leading-tight text-foreground">{direction.name}</h2>
 
           <ExpandableText
-            markdown={expandedMarkdown(direction, projects, papers)}
+            markdown={expandedMarkdown(direction, projects)}
             previewMarkdown={summary}
             title={direction.name}
             label="Research direction"
@@ -101,7 +100,7 @@ export function DirectionCard({ direction, projects, papers }: DirectionCardProp
 
       {projects.length > 0 && (
         <ul className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-          {projects.map((project) => (
+          {projects.map(({ project }) => (
             <li key={project.id} className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 {project.name && (

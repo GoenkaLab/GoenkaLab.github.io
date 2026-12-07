@@ -15,12 +15,14 @@ export default function ResearchPage() {
   const publications = getPublications();
   const directionIds = new Set(directions.map((direction) => direction.id));
 
+  const papersFor = (projectId: string) =>
+    publications.filter((paper) => paper.research?.includes(projectId)).sort((a, b) => b.year - a.year);
+
   const sections = directions.map((direction) => ({
     direction,
-    projects: projects.filter((item) => item.directions?.includes(direction.id)),
-    papers: publications
-      .filter((paper) => paper.directions?.includes(direction.id))
-      .sort((a, b) => b.year - a.year),
+    projects: projects
+      .filter((item) => item.directions?.includes(direction.id))
+      .map((project) => ({ project, papers: papersFor(project.id) })),
   }));
 
   // Projects not yet tagged with a direction still appear, after the directions.
@@ -35,8 +37,8 @@ export default function ResearchPage() {
 
       {sections.length > 0 && (
         <section className="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {sections.map(({ direction, projects: directionProjects, papers }) => (
-            <DirectionCard key={direction.id} direction={direction} projects={directionProjects} papers={papers} />
+          {sections.map(({ direction, projects: directionProjects }) => (
+            <DirectionCard key={direction.id} direction={direction} projects={directionProjects} />
           ))}
         </section>
       )}
