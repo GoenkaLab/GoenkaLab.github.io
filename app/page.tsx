@@ -47,7 +47,7 @@ export default function HomePage() {
       <section aria-labelledby="home-intro-title" className="home-section home-section-first">
         <h1
           id="home-intro-title"
-          className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.05] mb-6"
+          className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.05] mb-6 text-accent"
         >
           {introTitle}
         </h1>
