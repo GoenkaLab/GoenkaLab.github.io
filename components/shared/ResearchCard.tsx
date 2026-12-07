@@ -64,7 +64,7 @@ export function ResearchCard({ item }: ResearchCardProps) {
                       {name}
                     </div>
                   )}
-                  <div className="mb-[0.8em] font-mono text-[0.625rem] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
+                  <div className="mb-[0.8em] font-mono text-[0.625rem] font-extrabold capitalize tracking-[0.02em] text-muted-foreground">
                     [ {status} ]
                   </div>
                 </div>

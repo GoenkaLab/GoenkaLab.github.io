@@ -69,7 +69,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
       <div className="flex flex-wrap items-center gap-4 min-w-0">
         <div className="flex flex-wrap gap-2 min-w-0">
           {venue && (
-            <span className="inline-flex items-center bg-muted px-2 py-1 font-mono text-xs uppercase tracking-[0.1em] text-foreground min-w-0">
+            <span className="inline-flex items-center bg-muted px-2 py-1 font-mono text-xs tracking-[0.02em] text-foreground min-w-0">
               {venue}
             </span>
           )}

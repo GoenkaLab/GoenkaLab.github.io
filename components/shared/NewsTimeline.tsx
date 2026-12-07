@@ -23,7 +23,7 @@ export function NewsTimeline({ items }: NewsTimelineProps) {
         <div key={item.id} className="relative pl-10 md:pl-16 group">
           <div className="absolute top-1.5 -left-[5px] w-2.5 h-2.5 rounded-full bg-border" />
 
-          <time className="news-timeline-date font-mono text-xs uppercase tracking-widest block mb-2 text-muted-foreground group-hover:text-accent">
+          <time className="news-timeline-date font-mono text-xs tracking-wide block mb-2 text-muted-foreground group-hover:text-accent">
             {formatIsoDateLiteral(item.date ?? "")}
           </time>
 

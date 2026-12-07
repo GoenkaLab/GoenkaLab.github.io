@@ -19,27 +19,28 @@
 }
 
 :root {
-  --color-background: rgb(250, 248, 244);
-  --color-foreground-rgb: 15 23 42;
+  /* Palette follows snehagoenka.com: white page, steel-blue accent, teal links, gray body text. */
+  --color-background: #ffffff;
+  --color-foreground-rgb: 33 33 33;
   --color-foreground: rgb(var(--color-foreground-rgb));
   --color-box-shadow-rgb: 10 10 10;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #363e4a;
-  --color-border-rgb: 226 232 240;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #666666;
+  --color-border-rgb: 224 224 224;
   --color-border: rgb(var(--color-border-rgb));
-  --color-accent: #ee7f2d;
-  --color-accent-light: rgba(238, 127, 45, 0.4);
-  --color-link: #cb6600;
-  --color-surface: rgb(240, 238, 230);
+  --color-accent: #226e93;
+  --color-accent-light: rgba(34, 110, 147, 0.3);
+  --color-link: #006580;
+  --color-surface: #f5f5f5;
   --color-elevated: #ffffff;
-  --color-control-hover-bg: #f1f5f9;
-  --color-control-active-bg: #e2e8f0;
-  --color-control-active-hover-bg: #cbd5e1;
+  --color-control-hover-bg: #f5f5f5;
+  --color-control-active-bg: #eeeeee;
+  --color-control-active-hover-bg: #e0e0e0;
 
-  --color-sidebar-bg: #f8fafc;
-  --color-sidebar-hover-bg: #f1f5f9;
-  --color-sidebar-hover-text: #0f172a;
-  --color-sidebar-selected-text: #0f172a;
+  --color-sidebar-bg: #f5f5f5;
+  --color-sidebar-hover-bg: #eeeeee;
+  --color-sidebar-hover-text: #212121;
+  --color-sidebar-selected-text: #212121;
 
   --topbar-height: 64px;
 
@@ -89,8 +90,8 @@
   --color-box-shadow-rgb: 52 52 52;
   --color-border-rgb: 51 51 51;
   --color-border: rgb(var(--color-border-rgb));
-  --color-accent: #f97316;
-  --color-accent-light: rgba(249, 115, 22, 0.15);
+  --color-accent: #49aad4;
+  --color-accent-light: rgba(73, 170, 212, 0.2);
   --color-link: var(--color-accent);
   --color-surface: #111112;
   --color-elevated: #181818;
@@ -484,8 +485,7 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
 }
@@ -821,8 +821,7 @@ a:hover {
     monospace;
   font-size: 0.6875rem;
   line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
 }
 
 .expandable-text-button:hover,
@@ -876,8 +875,7 @@ a:hover {
     monospace;
   font-size: 0.6875rem;
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
 }
 
 .expandable-dialog-title {
@@ -971,8 +969,7 @@ a:hover {
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   text-decoration: none;
   color: var(--color-muted-foreground);
 }
@@ -998,8 +995,7 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--color-muted-foreground);
   border-radius: 0;
 }
@@ -1035,8 +1031,7 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--color-muted-foreground);
   gap: 0.55rem;
 }
@@ -1046,6 +1041,22 @@ a:hover {
   color: var(--color-muted-foreground);
   font-size: 0.8125rem;
   line-height: 1.4;
+}
+
+/* Navigation panels use a slate grey in both themes. */
+.lab-sidebar,
+#topbar-mobile-navigation {
+  --color-foreground-rgb: 255 255 255;
+  --color-foreground: rgb(var(--color-foreground-rgb));
+  --color-muted-foreground: #eef1f3;
+  --color-border-rgb: 95 107 115;
+  --color-border: rgb(var(--color-border-rgb));
+  --color-accent: #a6dcf5;
+  --color-link: #ffffff;
+  --color-sidebar-bg: #5f6b73;
+  --color-sidebar-hover-bg: #6f7b83;
+  --color-sidebar-hover-text: #ffffff;
+  --color-sidebar-selected-text: #ffffff;
 }
 
 .lab-sidebar {
