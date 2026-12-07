@@ -937,6 +937,16 @@ a:hover {
   object-fit: contain;
 }
 
+.expandable-dialog-copy :where(h3) {
+  margin-top: 1.75rem;
+  color: var(--color-foreground);
+  font-size: 1.0625rem;
+}
+
+.expandable-dialog-copy :where(ul) {
+  list-style: disc;
+}
+
 .expandable-dialog-copy :where(p:last-child, ul:last-child, ol:last-child) {
   margin-bottom: 0;
 }

@@ -1,4 +1,4 @@
-import { DirectionSection, PageHeader, ResearchCard, SectionHeading } from "@/components/shared";
+import { DirectionCard, PageHeader, ResearchCard, SectionHeading } from "@/components/shared";
 import { getDirections, getPublications, getResearch, getWebsiteSection } from "@/lib/data";
 import type { Metadata } from "next";
 
@@ -33,9 +33,13 @@ export default function ResearchPage() {
         description={intro?.description?.trim() || "We build specialized hardware and co-designed algorithms ..."}
       />
 
-      {sections.map(({ direction, projects: directionProjects, papers }) => (
-        <DirectionSection key={direction.id} direction={direction} projects={directionProjects} papers={papers} />
-      ))}
+      {sections.length > 0 && (
+        <section className="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {sections.map(({ direction, projects: directionProjects, papers }) => (
+            <DirectionCard key={direction.id} direction={direction} projects={directionProjects} papers={papers} />
+          ))}
+        </section>
+      )}
 
       {otherProjects.length > 0 && (
         <section className="mb-16">
