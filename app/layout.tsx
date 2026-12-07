@@ -29,8 +29,8 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Goenka Lab @ Princeton ECE",
-    template: "%s | Goenka Lab",
+    default: "GoenkaLab @ Princeton ECE",
+    template: "%s | GoenkaLab",
   },
   description:
     "Domain-Specific Architecture & Genomics Research at Princeton University",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Goenka Lab",
+    siteName: "GoenkaLab",
   },
   robots: {
     index: true,

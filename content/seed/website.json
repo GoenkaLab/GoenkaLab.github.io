@@ -2,7 +2,7 @@
   {
     "id": "website-main-intro",
     "name": "main-intro",
-    "description": "Goenka Lab accelerates genomic data analysis and bioinformatics workflows through co-designed hardware architectures and algorithms. As sequencing technologies generate data at an unprecedented rate, conventional computing systems struggle to keep pace.\n\nThe lab builds vertically integrated systems, from specialized algorithms to silicon designs, that make genome analysis faster, more energy efficient, and practical across datacenters and the edge."
+    "description": "GoenkaLab accelerates genomic data analysis and bioinformatics workflows through co-designed hardware architectures and algorithms. As sequencing technologies generate data at an unprecedented rate, conventional computing systems struggle to keep pace.\n\nThe lab builds vertically integrated systems, from specialized algorithms to silicon designs, that make genome analysis faster, more energy efficient, and practical across datacenters and the edge."
   },
   {
     "id": "website-main-join-us",
@@ -30,7 +30,7 @@
     "id": "website-people-intro",
     "name": "people-intro",
     "title": "Team",
-    "description": "Researchers, students, collaborators, and alumni associated with Goenka Lab."
+    "description": "Researchers, students, collaborators, and alumni associated with GoenkaLab."
   },
   {
     "id": "website-teaching-intro",

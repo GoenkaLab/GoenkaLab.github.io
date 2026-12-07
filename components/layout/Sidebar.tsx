@@ -12,14 +12,13 @@ type SidebarContentProps = {
   activePath: string;
 };
 
-function SidebarHeader() {
+function SidebarHeader({ activePath }: SidebarContentProps) {
+  // On Home the page title already names the lab, so keep the space but hide the name.
+  const isHome = activePath === "/";
+
   return (
-    <Link href="/" className="flex items-center gap-3">
-      <div className="sidebar-logo-mark w-10 h-10 flex items-center justify-center font-bold text-lg">G</div>
-      <div>
-        <h1 className="text-sm font-bold tracking-wider uppercase leading-none">Goenka Lab</h1>
-        <p className="text-[10px] font-mono mt-1 uppercase tracking-widest text-muted-foreground">Princeton ECE</p>
-      </div>
+    <Link href="/" className={isHome ? "invisible" : undefined} aria-hidden={isHome || undefined}>
+      <span className="block text-base font-bold leading-none">GoenkaLab</span>
     </Link>
   );
 }
@@ -57,7 +56,7 @@ function SidebarContent({ activePath }: SidebarContentProps) {
   return (
     <>
       <div className="mb-10">
-        <SidebarHeader />
+        <SidebarHeader activePath={activePath} />
       </div>
 
       <SidebarNav activePath={activePath} />
@@ -67,7 +66,7 @@ function SidebarContent({ activePath }: SidebarContentProps) {
           <SettingsMenu />
         </div>
         <p className="text-xs font-mono text-muted-foreground">
-          © {new Date().getFullYear()} Goenka Lab
+          © {new Date().getFullYear()} GoenkaLab
           <br />
           Princeton University
         </p>

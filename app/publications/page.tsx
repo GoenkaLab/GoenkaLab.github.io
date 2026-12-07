@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Publications",
   description:
-    "Selected publications from Goenka Lab in top-tier computer architecture and bioinformatics venues.",
+    "Selected publications from GoenkaLab in top-tier computer architecture and bioinformatics venues.",
 };
 
 export default function PublicationsPage() {

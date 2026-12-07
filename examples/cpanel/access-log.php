@@ -1,6 +1,6 @@
 <?php
 /*
- * Minimal cPanel-friendly collector for the Goenka Lab access beacon.
+ * Minimal cPanel-friendly collector for the GoenkaLab access beacon.
  *
  * Expected deployment: this file in the document root, a writable protected
  * .logs directory beside it, and NEXT_PUBLIC_ACCESS_MONITOR_ENDPOINT set to

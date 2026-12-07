@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "News",
-  description: "Latest news and updates from Goenka Lab at Princeton University.",
+  description: "Latest news and updates from GoenkaLab at Princeton University.",
 };
 
 export default function NewsPage() {

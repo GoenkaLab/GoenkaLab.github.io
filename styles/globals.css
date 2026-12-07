@@ -1055,11 +1055,6 @@ a:hover {
   padding: 2rem;
 }
 
-.sidebar-logo-mark {
-  background-color: var(--color-foreground);
-  color: var(--color-sidebar-bg);
-}
-
 .lab-sidebar-list {
   display: flex;
   flex-direction: column;
@@ -1207,24 +1202,9 @@ a:hover {
   color: var(--color-foreground);
 }
 
-.lab-topbar-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background-color: var(--color-foreground);
-  color: var(--color-background);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  line-height: 1;
-}
-
 .lab-topbar-wordmark {
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .lab-topbar-nav {

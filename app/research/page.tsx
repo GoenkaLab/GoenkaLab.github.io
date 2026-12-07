@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Research projects and open-source tools at Goenka Lab focusing on domain-specific architectures for genomics and bioinformatics.",
+    "Research projects and open-source tools at GoenkaLab focusing on domain-specific architectures for genomics and bioinformatics.",
 };
 
 export default function ResearchPage() {

@@ -1,6 +1,6 @@
-# Goenka Lab Website
+# GoenkaLab Website
 
-Static Next.js website for Goenka Lab at Princeton University. The app exports to `out/` and can be hosted without a Node.js server.
+Static Next.js website for GoenkaLab at Princeton University. The app exports to `out/` and can be hosted without a Node.js server.
 
 ## Requirements
 
@@ -60,4 +60,4 @@ Set `NEXT_PUBLIC_ACCESS_MONITOR_ENDPOINT` to enable page-access logging. See [ex
 
 ## License
 
-Copyright 2024-2026 Goenka Lab, Princeton University
+Copyright 2024-2026 GoenkaLab, Princeton University

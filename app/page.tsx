@@ -31,11 +31,11 @@ export default function HomePage() {
   const introSection = getWebsiteSection("main-intro");
   const joinUsSection = getWebsiteSection("main-join-us");
   const groupPhotoSection = getWebsiteSection("main-group-photo");
-  const introTitle = introSection?.title?.trim() || "Goenka Lab @ Princeton";
+  const introTitle = introSection?.title?.trim() || "GoenkaLab @ Princeton";
   const introMarkdown =
     introSection?.details?.trim() ||
     introSection?.description?.trim() ||
-    "Goenka Lab builds specialized computing systems for genomic analysis.";
+    "GoenkaLab builds specialized computing systems for genomic analysis.";
   const joinUsMarkdown =
     joinUsSection?.details?.trim() ||
     joinUsSection?.description?.trim() ||
@@ -71,7 +71,7 @@ export default function HomePage() {
             <Box className="home-group-photo-wrapper max-w-2xl lg:max-w-none">
               <Image
                 src={groupPhotoSrc}
-                alt="Goenka Lab group photo"
+                alt="GoenkaLab group photo"
                 loading="eager"
                 fill
                 style={{ objectFit: "cover" }}

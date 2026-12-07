@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "People",
   description:
-    "Meet the team at Goenka Lab - researchers working on domain-specific architectures and computational biology.",
+    "Meet the team at GoenkaLab - researchers working on domain-specific architectures and computational biology.",
 };
 
 type PeopleSection = {
@@ -94,7 +94,7 @@ export default function PeoplePage() {
 
   return (
     <div className="animate-fade-in">
-      <PageHeader title={intro?.title?.trim() || "Team"} description={intro?.description?.trim() || "Goenka Lab"} />
+      <PageHeader title={intro?.title?.trim() || "Team"} description={intro?.description?.trim() || "GoenkaLab"} />
 
       <div className="flex flex-col gap-8 lg:gap-10">
         {peopleSections.map(({ key, label, members }) => (

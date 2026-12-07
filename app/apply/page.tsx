@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Apply",
   description:
-    "Apply to join the Goenka Lab at Princeton University. We welcome motivated students interested in computer architecture, genomics, and hardware acceleration.",
+    "Apply to join the GoenkaLab at Princeton University. We welcome motivated students interested in computer architecture, genomics, and hardware acceleration.",
 };
 
 export default function ApplyPage() {
