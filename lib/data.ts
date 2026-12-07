@@ -9,6 +9,7 @@ import {
   SCHEMAS,
   type ContentRecord,
   type Course,
+  type Direction,
   type News,
   type Person,
   type Publication,
@@ -80,6 +81,10 @@ export function getPublicationsByYear(): PublicationsByYear[] {
   const publications = getPublications();
   const years = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
   return years.map((year) => ({ year, papers: publications.filter((publication) => publication.year === year) }));
+}
+
+export function getDirections(): Direction[] {
+  return getContent<Direction>("directions");
 }
 
 export function getResearch(): Research[] {

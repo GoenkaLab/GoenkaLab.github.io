@@ -1,6 +1,7 @@
 [
   {
     "id": "publication-2026-systems-overview",
+    "directions": ["clinical-sequencing"],
     "title": "Architecture-aware systems for genomic analysis",
     "authors": [
       { "name": "Principal Investigator", "isLabMember": true },
@@ -13,6 +14,7 @@
   },
   {
     "id": "publication-2025-co-design-note",
+    "directions": ["genomics-languages"],
     "title": "Hardware-software co-design for bioinformatics pipelines",
     "authors": [
       { "name": "Principal Investigator", "isLabMember": true },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { compareIsoDateLiteralsDesc } from '../lib/date'
 import type { Course, News, Person, Publication, Research, Website } from '../lib/schema'
-import { getCourses, getNews, getPeople, getPublications, getResearch, getWebsiteSections } from '../lib/data'
+import { getCourses, getDirections, getNews, getPeople, getPublications, getResearch, getWebsiteSections } from '../lib/data'
 import { COURSE_LEVELS, PERSON_POSITIONS, PERSON_STATUSES, RESEARCH_STATUSES, WEBSITE_SECTION_NAMES } from '../lib/schema'
 
 const RESERVED_URLS = new Set(['#', '/*/*', '/*/*/'])
@@ -84,6 +84,18 @@ describe('seed content', () => {
       expectUrl(item.paper)
       expectUrl(item.demo)
       expectUrl(item.hero)
+    })
+  })
+
+  it('links projects and papers only to known research directions', () => {
+    const directions = getDirections()
+    const directionIds = new Set(directions.map((direction) => direction.id))
+    directions.forEach((direction) => {
+      expect(direction.name).toBeTruthy()
+      expectUrl(direction.hero)
+    })
+    ;[...getResearch(), ...getPublications()].forEach((item) => {
+      item.directions?.forEach((id) => expect(directionIds).toContain(id))
     })
   })
 

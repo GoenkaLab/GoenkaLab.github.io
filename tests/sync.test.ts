@@ -170,6 +170,11 @@ describe('sync utilities', () => {
       .toBe('**Darwin-WGA**')
     expect(makeFieldExtractor({ Language: multi(['Python', 'CUDA']) }, SCHEMAS.research).multiSelect('language'))
       .toEqual(['Python', 'CUDA'])
+    expect(makeFieldExtractor(
+      { Direction: { type: 'relation', relation: [{ id: '42f73458-3ee6-8105-834c-cebbcfd008e1' }] } },
+      SCHEMAS.research,
+    ).multiSelect('directions'))
+      .toEqual(['42f734583ee68105834ccebbcfd008e1'])
     expect(makeFieldExtractor({ DOI: text('10.1145/1234567.1234568') }, SCHEMAS.publications).url('doi'))
       .toBe('https://doi.org/10.1145/1234567.1234568')
     expect(makeFieldExtractor({ Website: url('https://example.com/paper-site') }, SCHEMAS.publications).url('website'))

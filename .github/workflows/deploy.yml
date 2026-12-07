@@ -62,6 +62,8 @@ jobs:
           NOTION_RESEARCH_DATA_SOURCE: ${{ secrets.NOTION_RESEARCH_DATA_SOURCE }}
           NOTION_NEWS_DATA_SOURCE: ${{ secrets.NOTION_NEWS_DATA_SOURCE }}
           NOTION_COURSES_DATA_SOURCE: ${{ secrets.NOTION_COURSES_DATA_SOURCE }}
+          # Table IDs are not secret; the Research Directions table is referenced directly.
+          NOTION_DIRECTIONS_DATA_SOURCE: 42f73458-3ee6-810c-b408-000b04e8920c
         continue-on-error: true
 
       - name: Lint

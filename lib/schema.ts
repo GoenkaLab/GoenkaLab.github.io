@@ -47,6 +47,8 @@ type SchemaParseConfig = {
 
 export type DataSourceSchema = {
   envVar: string;
+  // When true, a missing or unreadable source is skipped instead of failing the whole sync.
+  optionalSource?: boolean;
   outputFile: string;
   fields: Record<string, FieldDescriptor>;
   parse?: SchemaParseConfig;
@@ -204,9 +206,40 @@ export const SCHEMAS = {
         acceptedTypes: ["url", "rich_text", "title"],
         optional: true,
       },
+      directions: {
+        aliases: ["Direction", "Directions"],
+        type: "multi_select",
+        acceptedTypes: ["relation", "multi_select", "select", "rich_text"],
+        optional: true,
+      },
       featured: { aliases: ["Featured"], type: "checkbox" },
       description: { aliases: ["Abstract", "Description"], type: "text", markdown: true, optional: true },
       details: { aliases: ["Details"], type: "text", markdown: true, optional: true },
+    },
+  },
+
+  directions: {
+    envVar: "NOTION_DIRECTIONS_DATA_SOURCE",
+    outputFile: "directions.json",
+    optionalSource: true,
+    parse: {
+      excludeWhen: [{ field: "hidden", equals: true }],
+      sort: { field: "sortOrder", kind: "number", order: "asc" },
+    },
+    fields: {
+      name: { aliases: ["Name"], type: "text" },
+      summary: { aliases: ["Summary", "Description"], type: "text", markdown: true, optional: true },
+      now: { aliases: ["Now", "Current Focus", "CurrentFocus"], type: "text", markdown: true, optional: true },
+      hidden: { aliases: ["Hidden"], type: "checkbox", internal: true },
+      sortOrder: { aliases: ["SortOrder", "Sort Order", "Order", "Index"], type: "number", optional: true },
+      hero: {
+        aliases: ["Hero", "Image"],
+        type: "url",
+        acceptedTypes: ["files", "url", "rich_text", "title"],
+        optional: true,
+        asset: "image",
+        assetMaxWidth: 1440,
+      },
     },
   },
 
@@ -254,6 +287,12 @@ export const SCHEMAS = {
         asset: "file",
       },
       demo: { aliases: ["Demo"], type: "url", optional: true },
+      directions: {
+        aliases: ["Direction", "Directions"],
+        type: "multi_select",
+        acceptedTypes: ["relation", "multi_select", "select", "rich_text"],
+        optional: true,
+      },
       details: { aliases: ["Details"], type: "text", markdown: true, optional: true },
     },
   },
@@ -321,6 +360,7 @@ export type Publication = Omit<InferRecord<typeof SCHEMAS.publications>, "author
   authors: Author[];
   year: number;
 };
+export type Direction = InferRecord<typeof SCHEMAS.directions>;
 export type Research = InferRecord<typeof SCHEMAS.research>;
 export type News = InferRecord<typeof SCHEMAS.news>;
 export type Course = InferRecord<typeof SCHEMAS.courses>;

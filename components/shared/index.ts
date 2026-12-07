@@ -1,5 +1,6 @@
 export { Button } from "./Button";
 export { CourseCard } from "./CourseCard";
+export { DirectionSection } from "./DirectionSection";
 export { ExternalLink } from "./ExternalLink";
 export { MarkdownText } from "./MarkdownText";
 export { NewsTimeline } from "./NewsTimeline";

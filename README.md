@@ -32,6 +32,7 @@ NOTION_PUBLICATIONS_DATA_SOURCE=your_data_source_id
 NOTION_RESEARCH_DATA_SOURCE=your_data_source_id
 NOTION_NEWS_DATA_SOURCE=your_data_source_id
 NOTION_COURSES_DATA_SOURCE=your_data_source_id
+NOTION_DIRECTIONS_DATA_SOURCE=your_data_source_id
 ```
 
 For GitHub Pages subpath hosting, set `NEXT_PUBLIC_BASE_PATH` as both a local environment value and a repository variable. Leave it empty for root-domain hosting.

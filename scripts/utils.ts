@@ -174,6 +174,12 @@ export function getSchemaProperty(
 
 function multiSelectValues(prop: any): string[] {
   if (!prop) return [];
+  // Relation columns hold linked page IDs; store them in the same dashless form as record IDs.
+  if (Array.isArray(prop.relation)) {
+    return prop.relation
+        .map((link: any) => String(link?.id ?? '').replace(/-/g, ''))
+        .filter(Boolean);
+  }
   if (Array.isArray(prop.multi_select)) {
     return prop.multi_select.map((choice: any) => choice?.name?.trim())
         .filter(Boolean);
@@ -336,6 +342,7 @@ function propertyType(prop: any): string {
   if (prop?.type) return prop.type;
   if (Array.isArray(prop?.files)) return 'files';
   if (Array.isArray(prop?.multi_select)) return 'multi_select';
+  if (Array.isArray(prop?.relation)) return 'relation';
   if (prop?.select) return 'select';
   if (prop?.title) return 'title';
   if (prop?.rich_text) return 'rich_text';
@@ -863,18 +870,35 @@ export function createSyncRunner(config: SyncRunnerConfig): SyncRunner {
     );
   }
 
+  async function writeEmptySource(schema: DataSourceSchema): Promise<void> {
+    await fs.mkdir(config.notionDir, {recursive: true, mode: 0o755});
+    await fs.writeFile(path.join(config.notionDir, schema.outputFile), '[]');
+  }
+
   async function syncSource(
       key: SchemaKey, graph: ContentGraph): Promise<ContentRecord[]> {
     const schema = SCHEMAS[key] as DataSourceSchema;
     const dataSourceId = process.env[schema.envVar]?.trim();
     if (!dataSourceId) {
-      if (config.requireNotion) throw new Error(`Missing ${schema.envVar}`);
+      if (config.requireNotion && !schema.optionalSource)
+        throw new Error(`Missing ${schema.envVar}`);
       console.log(`${schema.outputFile} source is not configured; skipping.`);
+      if (schema.optionalSource) await writeEmptySource(schema);
       return [];
     }
 
     console.log(`Syncing ${schema.outputFile}...`);
-    const pages = await queryAllPages(dataSourceId);
+    let pages: any[];
+    try {
+      pages = await queryAllPages(dataSourceId);
+    } catch (err: unknown) {
+      if (!schema.optionalSource) throw err;
+      // An optional source must not take the other sources down with it.
+      console.log(`Could not read ${schema.outputFile}: ${
+          syncFailureSummary(err)}. Continuing without it.`);
+      await writeEmptySource(schema);
+      return [];
+    }
     const visiblePages =
         pages.filter((page) => !shouldExcludePage(page, schema));
     const skippedPages = pages.length - visiblePages.length;

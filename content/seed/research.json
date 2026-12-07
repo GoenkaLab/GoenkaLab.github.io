@@ -1,6 +1,7 @@
 [
   {
     "id": "rapid-genomic-analysis",
+    "directions": ["clinical-sequencing"],
     "name": "Rapid Genomics",
     "title": "Rapid genomic analysis systems",
     "status": "active",
@@ -8,6 +9,7 @@
   },
   {
     "id": "whole-genome-alignment",
+    "directions": ["whole-genome-alignment"],
     "name": "Genome Alignment",
     "title": "Scalable whole-genome alignment",
     "status": "completed",
@@ -15,6 +17,7 @@
   },
   {
     "id": "accelerator-architecture",
+    "directions": ["whole-genome-alignment"],
     "name": "Accelerators",
     "title": "Domain-specific accelerator architecture",
     "status": "completed",
@@ -24,6 +27,7 @@
   },
   {
     "id": "bioinformatics-toolchains",
+    "directions": ["genomics-languages"],
     "name": "Toolchains",
     "title": "Programmable bioinformatics toolchains",
     "status": "completed",

@@ -31,7 +31,7 @@ function isRenderableImageSrc(src: string | undefined): src is string {
 }
 
 export function ResearchCard({ item }: ResearchCardProps) {
-  const { title, name, status, description, details, language, hero } = item;
+  const { title, name, description, details, hero } = item;
   const heroSrc = normalizeImageSrc(hero);
   const validHeroSrc = isRenderableImageSrc(heroSrc) ? heroSrc : undefined;
   const hasLinks = researchLinkItems.some(({ key }) => item[key]);
@@ -56,38 +56,13 @@ export function ResearchCard({ item }: ResearchCardProps) {
           )}
 
           <div className="min-w-0 flex-1">
-            <div className="mb-4 flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-3">
-              <div>
-                <div className="flex flex-wrap items-baseline gap-2">
-                  {name && (
-                    <div className="mb-1 font-mono text-[1.2rem] font-extrabold leading-tight text-accent">
-                      {name}
-                    </div>
-                  )}
-                  <div className="mb-[0.8em] font-mono text-[0.625rem] font-extrabold capitalize tracking-[0.02em] text-muted-foreground">
-                    [ {status} ]
-                  </div>
-                </div>
-                <h3 className="mb-3 text-xl font-semibold text-foreground">
-                  <MarkdownText markdown={title} inline />
-                </h3>
-              </div>
-
-              {language && language.length > 0 && (
-                <div
-                  className="flex max-w-full flex-wrap justify-start gap-1.5 sm:max-w-[42%] sm:justify-end"
-                  aria-label={`${title} languages`}
-                >
-                  {language.map((lang) => (
-                    <span
-                      key={lang}
-                      className="inline-flex items-center bg-muted px-2 py-1 font-mono text-[0.6875rem] leading-none text-muted-foreground"
-                    >
-                      {lang}
-                    </span>
-                  ))}
-                </div>
+            <div className="mb-4">
+              {name && (
+                <div className="mb-1 font-mono text-[1.2rem] font-extrabold leading-tight text-accent">{name}</div>
               )}
+              <h3 className="text-xl font-semibold text-foreground">
+                <MarkdownText markdown={title} inline />
+              </h3>
             </div>
 
             <ExpandableText
@@ -96,6 +71,7 @@ export function ResearchCard({ item }: ResearchCardProps) {
               title={title}
               subtitle={name}
               label="Research Description"
+              previewLines={3}
               previewClassName="mb-4 text-sm text-muted-foreground"
             />
           </div>

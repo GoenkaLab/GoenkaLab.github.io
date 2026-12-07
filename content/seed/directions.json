@@ -1,0 +1,20 @@
+[
+  {
+    "id": "clinical-sequencing",
+    "name": "Clinical sequencing and rapid diagnosis",
+    "sortOrder": 1,
+    "summary": "We build sequencing and computing pipelines that take a patient sample to a genetic diagnosis within hours, for critically ill patients where days matter."
+  },
+  {
+    "id": "whole-genome-alignment",
+    "name": "Comparative genomics and whole genome alignment",
+    "sortOrder": 2,
+    "summary": "Aligning two vertebrate genomes takes CPU-weeks, and fast aligners miss real alignments. We speed up whole genome alignment with custom hardware and GPUs while finding more of those alignments."
+  },
+  {
+    "id": "genomics-languages",
+    "name": "Languages and compilers for genomics",
+    "sortOrder": 3,
+    "summary": "Fast genomics code usually means hand-tuning each algorithm. We design languages that let researchers write an analysis once, at a high level, and compile it to code as fast as hand-written versions."
+  }
+]

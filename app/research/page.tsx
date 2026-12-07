@@ -1,54 +1,47 @@
-import { PageHeader, ResearchCard, SectionHeading } from "@/components/shared";
-import { getResearch, getWebsiteSection } from "@/lib/data";
+import { DirectionSection, PageHeader, ResearchCard, SectionHeading } from "@/components/shared";
+import { getDirections, getPublications, getResearch, getWebsiteSection } from "@/lib/data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Research projects and open-source tools at GoenkaLab focusing on domain-specific architectures for genomics and bioinformatics.",
+    "Research directions at GoenkaLab: clinical sequencing, whole genome alignment, and languages and hardware for genomics.",
 };
 
 export default function ResearchPage() {
-  const allResearch = getResearch();
   const intro = getWebsiteSection("research-intro");
-  const active = allResearch.filter((r) => r.status === "active" || r.status === "planned");
-  const completed = allResearch.filter((r) => r.status === "completed");
-  const paused = allResearch.filter((r) => r.status === "paused");
+  const directions = getDirections();
+  const projects = getResearch();
+  const publications = getPublications();
+  const directionIds = new Set(directions.map((direction) => direction.id));
+
+  const sections = directions.map((direction) => ({
+    direction,
+    projects: projects.filter((item) => item.directions?.includes(direction.id)),
+    papers: publications
+      .filter((paper) => paper.directions?.includes(direction.id))
+      .sort((a, b) => b.year - a.year),
+  }));
+
+  // Projects not yet tagged with a direction still appear, after the directions.
+  const otherProjects = projects.filter((item) => !item.directions?.some((id) => directionIds.has(id)));
 
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title={intro?.title?.trim() || "Research & Tools"}
+        title={intro?.title?.trim() || "Research"}
         description={intro?.description?.trim() || "We build specialized hardware and co-designed algorithms ..."}
       />
 
-      {active.length > 0 && (
-        <section className="mb-16">
-          <SectionHeading>Active</SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {active.map((item) => (
-              <ResearchCard key={item.id} item={item} />
-            ))}
-          </div>
-        </section>
-      )}
+      {sections.map(({ direction, projects: directionProjects, papers }) => (
+        <DirectionSection key={direction.id} direction={direction} projects={directionProjects} papers={papers} />
+      ))}
 
-      {paused.length > 0 && (
+      {otherProjects.length > 0 && (
         <section className="mb-16">
-          <SectionHeading>Paused</SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {paused.map((item) => (
-              <ResearchCard key={item.id} item={item} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {completed.length > 0 && (
-        <section className="mb-16">
-          <SectionHeading>Completed</SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {completed.map((item) => (
+          {sections.length > 0 && <SectionHeading>Other projects</SectionHeading>}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {otherProjects.map((item) => (
               <ResearchCard key={item.id} item={item} />
             ))}
           </div>
