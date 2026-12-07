@@ -40,7 +40,9 @@ function paperLine(paper: Publication): string {
   const href = paperHref(paper);
   const title = href ? `[${paper.title}](${href})` : paper.title;
   const venue = [paper.venue, paper.year].filter(Boolean).join(" ");
-  return venue ? `- ${title} · ${venue}` : `- ${title}`;
+  // Offer the PDF separately when the title already links somewhere else.
+  const pdf = paper.pdf && paper.pdf !== href ? ` · [PDF](${paper.pdf})` : "";
+  return `- ${[title, venue].filter(Boolean).join(" · ")}${pdf}`;
 }
 
 // Builds the text shown when the card is expanded: the summary, then each project with its own papers.
@@ -60,6 +62,17 @@ function expandedMarkdown(direction: Direction, projects: DirectionProject[]): s
   }
 
   return parts.join("\n\n");
+}
+
+// Links shown on the card: the project's own links, then one link per paper labeled by venue and year.
+function cardLinks(project: Research, papers: Publication[]) {
+  const own = projectLinks(project).filter(({ label }) => !(papers.length && label === "Paper"));
+  const paperLinks = papers.flatMap((paper) => {
+    const href = paperHref(paper);
+    const label = [paper.venue, paper.year].filter(Boolean).join(" ") || "Paper";
+    return href ? [{ href, label }] : [];
+  });
+  return [...own, ...paperLinks];
 }
 
 export function DirectionCard({ direction, projects }: DirectionCardProps) {
@@ -100,7 +113,7 @@ export function DirectionCard({ direction, projects }: DirectionCardProps) {
 
       {projects.length > 0 && (
         <ul className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-          {projects.map(({ project }) => (
+          {projects.map(({ project, papers }) => (
             <li key={project.id} className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 {project.name && (
@@ -112,10 +125,10 @@ export function DirectionCard({ direction, projects }: DirectionCardProps) {
                   </span>
                 )}
               </div>
-              {projectLinks(project).length > 0 && (
-                <div className="mt-1 flex flex-wrap gap-4">
-                  {projectLinks(project).map(({ href, label }) => (
-                    <ExternalLink key={label} href={href} className="mono-link">
+              {cardLinks(project, papers).length > 0 && (
+                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                  {cardLinks(project, papers).map(({ href, label }) => (
+                    <ExternalLink key={href} href={href} className="mono-link">
                       {label}
                     </ExternalLink>
                   ))}
