@@ -1396,7 +1396,6 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem 4rem;
-  margin-top: auto;
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--color-border);
   font-size: 0.95rem;
@@ -1413,4 +1412,18 @@ a:hover {
 
 .site-footer a {
   color: var(--color-accent);
+}
+
+/* The lab's address at the bottom of the sidebar. */
+.sidebar-contact {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-muted-foreground);
+}
+
+.sidebar-contact a {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
 }

@@ -5,11 +5,16 @@ import { usePathname } from "next/navigation";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
+import { LAB_OFFICE } from "@/lib/contact";
 import { SettingsMenu } from "./SettingsMenu";
 import { primaryNavigationItems, getActiveNavigationPath } from "./navigationItems";
 
 type SidebarContentProps = {
   activePath: string;
+};
+
+type SidebarProps = {
+  contactEmail?: string;
 };
 
 function SidebarHeader({ activePath }: SidebarContentProps) {
@@ -52,7 +57,7 @@ function SidebarNav({ activePath }: SidebarContentProps) {
   );
 }
 
-function SidebarContent({ activePath }: SidebarContentProps) {
+function SidebarContent({ activePath, contactEmail }: SidebarContentProps & SidebarProps) {
   return (
     <>
       <div className="mb-10">
@@ -65,24 +70,31 @@ function SidebarContent({ activePath }: SidebarContentProps) {
         <div className="flex items-center gap-1 mb-4">
           <SettingsMenu />
         </div>
-        <p className="text-xs font-mono text-muted-foreground">
-          © {new Date().getFullYear()} GoenkaLab
-          <br />
-          Princeton University
-        </p>
+        <address className="sidebar-contact not-italic">
+          <p>Princeton University</p>
+          <p>{LAB_OFFICE.building}</p>
+          <p>{LAB_OFFICE.room}</p>
+          <p>{LAB_OFFICE.city}</p>
+          {contactEmail && (
+            <p>
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </p>
+          )}
+        </address>
+        <p className="mt-3 text-xs font-mono text-muted-foreground">© {new Date().getFullYear()} GoenkaLab</p>
       </div>
     </>
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ contactEmail }: SidebarProps) {
   const pathname = usePathname();
   const activePath = getActiveNavigationPath(pathname);
 
   return (
     <aside className="lab-sidebar hidden sm:block fixed top-0 left-0 h-screen z-20">
       <div className="flex flex-col h-full">
-        <SidebarContent activePath={activePath} />
+        <SidebarContent activePath={activePath} contactEmail={contactEmail} />
       </div>
     </aside>
   );

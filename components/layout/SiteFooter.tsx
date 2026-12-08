@@ -1,6 +1,7 @@
+import { LAB_OFFICE } from "@/lib/contact";
 import { getPrincipalInvestigator } from "@/lib/data";
 
-// The footer at the end of every page: who we are and where to find us.
+// The footer at the end of each page on phones (wider screens show the address in the sidebar).
 export function SiteFooter() {
   const email = getPrincipalInvestigator()?.email;
 
@@ -12,8 +13,10 @@ export function SiteFooter() {
         <p>Princeton University</p>
       </div>
       <address className="site-footer-block not-italic">
-        <p>Engineering Quadrangle, B218</p>
-        <p>Princeton, NJ 08544</p>
+        <p>
+          {LAB_OFFICE.building}, {LAB_OFFICE.room}
+        </p>
+        <p>{LAB_OFFICE.city}</p>
         {email && (
           <p>
             <a href={`mailto:${email}`}>{email}</a>
