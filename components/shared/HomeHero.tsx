@@ -11,11 +11,11 @@ interface HomeHeroProps {
   titleId?: string;
 }
 
-// Splits the intro into its first paragraph (the one-line opener) and the rest,
-// skipping the empty spacer paragraphs Notion adds between blocks.
-function splitIntro(markdown: string): { opener: string; rest: string } {
+// Splits the intro into its first paragraph (the one-line opener) and the rest. Notion puts each
+// block on its own line and marks empty blocks with <br/>, so every non-empty line is a paragraph.
+export function splitIntro(markdown: string): { opener: string; rest: string } {
   const paragraphs = markdown
-    .split(/\n\s*\n/)
+    .split(/\n+/)
     .map((part) => part.trim())
     .filter((part) => part && !/^(<br\s*\/?>\s*)+$/i.test(part));
   return { opener: paragraphs[0] ?? "", rest: paragraphs.slice(1).join("\n\n") };
