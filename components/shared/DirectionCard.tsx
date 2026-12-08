@@ -64,12 +64,12 @@ function expandedMarkdown(direction: Direction, projects: DirectionProject[]): s
   return parts.join("\n\n");
 }
 
-// Links shown on the card: the project's own links, then one link per paper labeled by venue and year.
+// Links shown on the card: the project's own links, then one link per paper labeled by venue.
 function cardLinks(project: Research, papers: Publication[]) {
   const own = projectLinks(project).filter(({ label }) => !(papers.length && label === "Paper"));
   const paperLinks = papers.flatMap((paper) => {
     const href = paperHref(paper);
-    const label = [paper.venue, paper.year].filter(Boolean).join(" ") || "Paper";
+    const label = paper.venue || "Paper";
     return href ? [{ href, label }] : [];
   });
   return [...own, ...paperLinks];
@@ -126,9 +126,9 @@ export function DirectionCard({ direction, projects }: DirectionCardProps) {
                 )}
               </div>
               {cardLinks(project, papers).length > 0 && (
-                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {cardLinks(project, papers).map(({ href, label }) => (
-                    <ExternalLink key={href} href={href} className="mono-link">
+                    <ExternalLink key={href} href={href} className="link-box">
                       {label}
                     </ExternalLink>
                   ))}
