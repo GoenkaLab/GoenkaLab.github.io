@@ -61,7 +61,7 @@ export function HomeHero({ title, introMarkdown, joinUsMarkdown, photoSrc, title
         {opener && <MarkdownText markdown={opener} className="home-hero-opener" />}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
         <div className="grid grid-cols-1 gap-6 h-fit">
           {rest && <MarkdownText markdown={rest} className="home-intro-text home-intro-rest" />}
           <MarkdownText markdown={joinUsMarkdown} className="home-join-us" preserveLineBreaks />
