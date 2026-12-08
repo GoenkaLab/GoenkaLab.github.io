@@ -16,8 +16,8 @@ export function LayoutShell({ children }: { children: ReactNode }) {
     .filter(Boolean)
     .join(" ");
   const mainClassName = isTopBar
-    ? "flex-1 min-h-screen pt-16"
-    : "flex-1 sm:ml-[var(--sidebar-width)] min-h-screen pt-16 md:pt-0";
+    ? "flex-1 min-w-0 min-h-screen pt-16"
+    : "flex-1 min-w-0 sm:ml-[var(--sidebar-width)] min-h-screen pt-16 md:pt-0";
 
   return (
     <div className={shellClassName} data-nav-layout={navLayout}>

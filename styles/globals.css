@@ -486,6 +486,17 @@ a:hover {
   color: var(--color-accent);
 }
 
+/* Larger call-to-action buttons, such as Meet the Team and Apply Now on Home. */
+.btn-lg {
+  min-height: 3.25rem;
+  padding: 0.875rem 1.75rem;
+  gap: 0.625rem;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .btn-primary {
   border-color: var(--color-foreground);
   background-color: var(--color-foreground);
@@ -1169,4 +1180,65 @@ a:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: normal;
+}
+/* Rolling strip of research directions on Home. */
+.research-strip {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+.research-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.research-strip-row {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1.25rem;
+  padding: 0.25rem 1.25rem 0.25rem 0;
+}
+
+.research-strip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 19rem;
+  flex: 0 0 auto;
+  padding: 1.5rem;
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+
+.research-strip-card:hover {
+  color: var(--color-foreground);
+}
+
+.research-strip-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.research-strip-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  color: var(--color-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.research-strip-projects {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
 }

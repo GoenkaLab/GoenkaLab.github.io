@@ -2,9 +2,11 @@ import NextLink from "next/link";
 import type { ReactNode } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonSize = "default" | "large";
 
 interface ButtonProps {
   variant?: ButtonVariant;
+  size?: ButtonSize;
   href?: string;
   className?: string;
   children: ReactNode;
@@ -22,6 +24,7 @@ const buttonVariantClasses: Record<ButtonVariant, string> = {
 
 export function Button({
   variant = "secondary",
+  size = "default",
   href,
   className = "",
   children,
@@ -30,7 +33,7 @@ export function Button({
   disabled,
   "aria-label": ariaLabel,
 }: ButtonProps) {
-  const cls = [buttonVariantClasses[variant], className].filter(Boolean).join(" ");
+  const cls = [buttonVariantClasses[variant], size === "large" && "btn-lg", className].filter(Boolean).join(" ");
 
   if (href !== undefined) {
     const isExternal = /^https?:\/\//.test(href);

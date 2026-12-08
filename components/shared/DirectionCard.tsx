@@ -80,7 +80,7 @@ export function DirectionCard({ direction, projects }: DirectionCardProps) {
   const summary = direction.summary || "";
 
   return (
-    <Card className="flex h-fit flex-col">
+    <Card id={direction.id} className="flex h-fit flex-col scroll-mt-24">
       <div className="flex min-w-0 items-start gap-4 max-sm:gap-3.5">
         {heroSrc && (
           <div
