@@ -13,7 +13,7 @@ export default function NewsPage() {
 
   return (
     <div className="animate-fade-in">
-      <PageHeader title={intro?.title?.trim() || "Latest News"} description={intro?.description?.trim()} />
+      <PageHeader title={intro?.title?.trim() || "News"} description={intro?.description?.trim()} />
 
       <NewsTimeline items={news} />
     </div>
