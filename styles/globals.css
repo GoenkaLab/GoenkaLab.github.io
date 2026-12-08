@@ -1353,6 +1353,36 @@ a:hover {
   margin-top: 1rem;
 }
 
+/* Research areas on Home: a list with small blue dots. */
+.home-intro-rest :where(ul) {
+  list-style: none;
+  padding-left: 0;
+}
+
+.home-intro-rest :where(ul > li) {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.home-intro-rest :where(li + li) {
+  margin-top: 0.85rem;
+}
+
+.home-intro-rest :where(ul > li)::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.75rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.home-intro-rest :where(li strong) {
+  color: var(--color-foreground);
+}
+
 
 /* Publication abstracts: a small toggle that opens the abstract in place. */
 .pub-abstract-toggle {
