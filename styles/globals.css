@@ -822,13 +822,21 @@ a:hover {
   margin-bottom: 1rem;
 }
 
+/* Team photos are circles above the name, like the ArchSys people page. */
 .person-photo {
   position: relative;
+  width: 11rem;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 9999px;
   background-color: var(--color-muted);
 }
+
+.person-photo-large .person-photo {
+  width: 14rem;
+}
+
 
 .person-meta-dot {
   width: 0.25rem;

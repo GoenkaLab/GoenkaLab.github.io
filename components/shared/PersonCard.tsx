@@ -80,14 +80,14 @@ export function PersonCard({ person, showBio = true }: PersonCardProps) {
             alt={name}
             fill
             className="object-cover"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 33vw, 25vw"
+            sizes="224px"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center font-bold text-4xl text-muted-foreground">
             {name.charAt(0)}
           </div>
         )}
-        <div className="absolute inset-0 pointer-events-none border border-border" />
+        <div className="absolute inset-0 pointer-events-none rounded-full border border-border" />
       </div>
 
       <div className="person-content">

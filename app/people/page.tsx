@@ -44,7 +44,7 @@ function PrincipalInvestigatorFeature({ person }: { person: Person }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)] lg:items-start">
-      <div className="max-w-sm lg:max-w-none">
+      <div className="person-photo-large max-w-sm lg:max-w-none">
         <PersonCard person={person} showBio={false} />
       </div>
 
