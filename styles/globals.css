@@ -1307,6 +1307,13 @@ a:hover {
   gap: 1.5rem;
 }
 
+@media (min-width: 1024px) {
+  .home-hero-band.home-hero-band-wide {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3rem 3.5rem;
+  }
+}
+
 .home-hero-band .home-group-photo-wrapper {
   box-shadow: none;
 }

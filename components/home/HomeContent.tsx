@@ -1,4 +1,4 @@
-import { Button, ExternalLink, HomeHero, MarkdownText, ResearchStrip } from "@/components/shared";
+import { ExternalLink, HomeHero, MarkdownText, ResearchStrip, type HomeHeroLayout } from "@/components/shared";
 import { getDirections, getNews, getResearch, getWebsiteSection } from "@/lib/data";
 import { formatIsoDateLiteral } from "@/lib/date";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -28,10 +28,7 @@ function plainText(markdown?: string): string {
     .trim();
 }
 
-// Where the Meet the Team and Apply Now buttons go: in the banner, or in a section at the bottom.
-export type HomeCtaPlacement = "banner" | "bottom";
-
-export function HomeContent({ ctaPlacement = "banner" }: { ctaPlacement?: HomeCtaPlacement }) {
+export function HomeContent({ layout = "banner" }: { layout?: HomeHeroLayout }) {
   const introSection = getWebsiteSection("main-intro");
   const joinUsSection = getWebsiteSection("main-join-us");
   const groupPhotoSection = getWebsiteSection("main-group-photo");
@@ -60,12 +57,12 @@ export function HomeContent({ ctaPlacement = "banner" }: { ctaPlacement?: HomeCt
     <div className="animate-fade-in">
       <section aria-labelledby="home-intro-title" className="home-section home-section-first">
         <HomeHero
+          layout={layout}
           titleId="home-intro-title"
           title={introTitle}
           introMarkdown={introMarkdown}
           joinUsMarkdown={joinUsMarkdown}
           photoSrc={groupPhotoSrc}
-          showButtons={ctaPlacement === "banner"}
         />
       </section>
 
@@ -77,10 +74,7 @@ export function HomeContent({ ctaPlacement = "banner" }: { ctaPlacement?: HomeCt
       )}
 
       {latestNews.length > 0 && (
-        <section
-          className={ctaPlacement === "bottom" ? "home-section" : "home-section home-section-last"}
-          aria-labelledby="home-news-title"
-        >
+        <section className="home-section home-section-last" aria-labelledby="home-news-title">
           <SectionHeader id="home-news-title" title="Latest News" href="/news/" linkLabel="All news" />
           <ul className="home-news-list">
             {latestNews.map((item) => (
@@ -103,23 +97,6 @@ export function HomeContent({ ctaPlacement = "banner" }: { ctaPlacement?: HomeCt
         </section>
       )}
 
-      {ctaPlacement === "bottom" && (
-        <section className="home-section home-section-last" aria-labelledby="home-join-title">
-          <h2 id="home-join-title" className="font-display text-3xl md:text-4xl leading-tight">
-            Join the lab
-          </h2>
-          <div className="flex flex-wrap gap-4">
-            <Button href="/people/" size="large">
-              Meet the Team
-              <ArrowForwardIcon fontSize="inherit" />
-            </Button>
-            <Button href="/apply/" variant="primary" size="large">
-              Apply Now
-              <ArrowForwardIcon fontSize="inherit" />
-            </Button>
-          </div>
-        </section>
-      )}
     </div>
   );
 }
