@@ -9,6 +9,7 @@ interface HomeHeroProps {
   joinUsMarkdown: string;
   photoSrc: string;
   titleId?: string;
+  showButtons?: boolean;
 }
 
 // Splits the intro into its first paragraph (the one-line opener) and the rest. Notion puts each
@@ -23,7 +24,14 @@ export function splitIntro(markdown: string): { opener: string; rest: string } {
 
 // The top of Home: a steel-blue band with the title, the opening line, the call-to-action buttons and
 // the group photo, followed by the rest of the intro and the recruiting line.
-export function HomeHero({ title, introMarkdown, joinUsMarkdown, photoSrc, titleId }: HomeHeroProps) {
+export function HomeHero({
+  title,
+  introMarkdown,
+  joinUsMarkdown,
+  photoSrc,
+  titleId,
+  showButtons = true,
+}: HomeHeroProps) {
   const { opener, rest } = splitIntro(introMarkdown);
 
   return (
@@ -34,16 +42,18 @@ export function HomeHero({ title, introMarkdown, joinUsMarkdown, photoSrc, title
             {title}
           </h1>
           {opener && <MarkdownText markdown={opener} className="home-hero-opener" />}
-          <div className="home-button-group flex flex-wrap gap-4">
-            <Button href="/people/" size="large" className="btn-on-dark">
-              Meet the Team
-              <ArrowForwardIcon fontSize="inherit" />
-            </Button>
-            <Button href="/apply/" variant="primary" size="large" className="btn-on-dark-primary">
-              Apply Now
-              <ArrowForwardIcon fontSize="inherit" />
-            </Button>
-          </div>
+          {showButtons && (
+            <div className="home-button-group flex flex-wrap gap-4">
+              <Button href="/people/" size="large" className="btn-on-dark">
+                Meet the Team
+                <ArrowForwardIcon fontSize="inherit" />
+              </Button>
+              <Button href="/apply/" variant="primary" size="large" className="btn-on-dark-primary">
+                Apply Now
+                <ArrowForwardIcon fontSize="inherit" />
+              </Button>
+            </div>
+          )}
         </div>
         <div className="home-group-photo-wrapper">
           <Image src={photoSrc} alt="GoenkaLab group photo" loading="eager" fill style={{ objectFit: "cover" }} />
