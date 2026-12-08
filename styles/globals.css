@@ -857,18 +857,18 @@ a:hover {
   line-height: 1.4;
 }
 
-/* Navigation panels use a slate grey in both themes. */
+/* Navigation panels use the same steel blue as the home banner, in both themes. */
 .lab-sidebar,
 #topbar-mobile-navigation {
   --color-foreground-rgb: 255 255 255;
   --color-foreground: rgb(var(--color-foreground-rgb));
   --color-muted-foreground: #eef1f3;
-  --color-border-rgb: 95 107 115;
+  --color-border-rgb: 23 56 74;
   --color-border: rgb(var(--color-border-rgb));
   --color-accent: #a6dcf5;
   --color-link: #ffffff;
-  --color-sidebar-bg: #5f6b73;
-  --color-sidebar-hover-bg: #6f7b83;
+  --color-sidebar-bg: #17384a;
+  --color-sidebar-hover-bg: #24485c;
   --color-sidebar-hover-text: #ffffff;
   --color-sidebar-selected-text: #ffffff;
 }
@@ -1281,7 +1281,7 @@ a:hover {
   line-height: 1.5;
 }
 
-/* Home banner: a full-width steel-blue band with the title, opener and buttons. */
+/* Home banner: a full-width steel-blue band with the title and opener. */
 .home-hero-band {
   display: flex;
   flex-direction: column;
@@ -1331,26 +1331,3 @@ a:hover {
   margin-top: 1rem;
 }
 
-.btn.btn-on-dark {
-  border-color: rgb(255 255 255 / 0.7);
-  background-color: transparent;
-  color: #ffffff;
-}
-
-.btn.btn-on-dark:hover {
-  border-color: #ffffff;
-  background-color: rgb(255 255 255 / 0.12);
-  color: #ffffff;
-}
-
-.btn.btn-on-dark-primary {
-  border-color: #ffffff;
-  background-color: #ffffff;
-  color: #17384a;
-}
-
-.btn.btn-on-dark-primary:hover {
-  border-color: #ffffff;
-  background-color: #dcecf5;
-  color: #17384a;
-}

@@ -24,11 +24,11 @@ export function splitIntro(markdown: string): { opener: string; rest: string } {
 function HeroButtons() {
   return (
     <div className="home-button-group flex flex-wrap gap-4">
-      <Button href="/people/" size="large" className="btn-on-dark">
+      <Button href="/people/" size="large">
         Meet the Team
         <ArrowForwardIcon fontSize="inherit" />
       </Button>
-      <Button href="/apply/" variant="primary" size="large" className="btn-on-dark-primary">
+      <Button href="/apply/" variant="primary" size="large">
         Apply Now
         <ArrowForwardIcon fontSize="inherit" />
       </Button>
@@ -44,8 +44,8 @@ function GroupPhoto({ src }: { src: string }) {
   );
 }
 
-// The top of Home: a full-width steel-blue band with the title, opening line and buttons, then the
-// rest of the intro and the recruiting line beside the group photo.
+// The top of Home: a full-width steel-blue band with the title and opening line, then the rest of the
+// intro, the recruiting line and the buttons beside the group photo.
 export function HomeHero({ title, introMarkdown, joinUsMarkdown, photoSrc, titleId }: HomeHeroProps) {
   const { opener, rest } = splitIntro(introMarkdown);
 
@@ -59,13 +59,13 @@ export function HomeHero({ title, introMarkdown, joinUsMarkdown, photoSrc, title
           {title}
         </h1>
         {opener && <MarkdownText markdown={opener} className="home-hero-opener" />}
-        <HeroButtons />
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="grid grid-cols-1 gap-6 h-fit">
           {rest && <MarkdownText markdown={rest} className="home-intro-text home-intro-rest" />}
           <MarkdownText markdown={joinUsMarkdown} className="home-join-us" preserveLineBreaks />
+          <HeroButtons />
         </div>
         <div>
           <GroupPhoto src={photoSrc} />
