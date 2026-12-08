@@ -8,5 +8,4 @@ export { PageHeader } from "./PageHeader";
 export { PersonCard } from "./PersonCard";
 export { PublicationCard } from "./PublicationCard";
 export { ResearchCard } from "./ResearchCard";
-export { ResearchNarrative } from "./ResearchNarrative";
 export { SectionHeading } from "./SectionHeading";
