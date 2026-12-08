@@ -1320,6 +1320,11 @@ a:hover {
   color: var(--color-accent);
 }
 
+/* On the steel-blue sidebar the name is white. */
+.lab-sidebar .lab-wordmark {
+  color: #ffffff;
+}
+
 .home-hero-opener {
   font-size: 1.2rem;
   line-height: 1.7;
@@ -1344,3 +1349,64 @@ a:hover {
   margin-top: 1rem;
 }
 
+
+/* Publication abstracts: a small toggle that opens the abstract in place. */
+.pub-abstract-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--color-muted-foreground);
+}
+
+.pub-abstract-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.pub-abstract-toggle::before {
+  content: "+";
+  display: inline-block;
+  width: 0.75rem;
+  color: var(--color-accent);
+}
+
+.pub-abstract[open] > .pub-abstract-toggle::before {
+  content: "\2212";
+}
+
+.pub-abstract-toggle:hover {
+  color: var(--color-accent);
+}
+
+.pub-abstract-body {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer at the end of every page. */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 4rem;
+  margin-top: 5rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-muted-foreground);
+}
+
+.site-footer-name {
+  font-family: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+.site-footer a {
+  color: var(--color-accent);
+}

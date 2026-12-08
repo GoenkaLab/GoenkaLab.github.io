@@ -6,7 +6,6 @@ import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import VideocamOutlinedIcon from "@mui/icons-material/VideocamOutlined";
 import { Card } from "./Card";
-import { ExpandableText } from "./ExpandableText";
 import { ExternalLink } from "./ExternalLink";
 import { MarkdownText } from "./MarkdownText";
 
@@ -34,9 +33,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
   const { title, authors, venue, description, details } = publication;
   const abstractMarkdown = optionalMarkdown(description);
   const detailsMarkdown = optionalMarkdown(details);
-  const displayDescription = abstractMarkdown ? `Abstract: ${abstractMarkdown}` : undefined;
-  const fullDescription = detailsMarkdown || displayDescription;
-  const previewDescription = displayDescription || detailsMarkdown;
+  const abstract = detailsMarkdown || abstractMarkdown;
 
   return (
     <Card className="flex flex-col gap-2 p-4">
@@ -53,17 +50,16 @@ export function PublicationCard({ publication }: PublicationCardProps) {
         ))}
       </div>
 
-      {fullDescription && previewDescription && (
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-start">
-          <ExpandableText
-            markdown={fullDescription}
-            previewMarkdown={previewDescription}
-            title={title}
-            previewLines={3}
-            label="Abstract"
-            previewClassName="text-[0.9375rem] leading-6 text-muted-foreground mb-4"
+      {/* Collapsed by default so the list reads as titles; the browser handles open and close. */}
+      {abstract && (
+        <details className="pub-abstract">
+          <summary className="pub-abstract-toggle">Abstract</summary>
+          <MarkdownText
+            markdown={abstract}
+            className="pub-abstract-body text-[0.9375rem] leading-6 text-muted-foreground"
+            preserveLineBreaks
           />
-        </div>
+        </details>
       )}
 
       <div className="flex flex-wrap items-center gap-4 min-w-0">

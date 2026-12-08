@@ -4,7 +4,7 @@ import { type Person, type PersonPosition } from "@/lib/schema";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "People",
+  title: "Team",
   description:
     "Meet the team at GoenkaLab - researchers working on domain-specific architectures and computational biology.",
 };

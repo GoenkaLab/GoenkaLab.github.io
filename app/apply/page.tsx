@@ -33,7 +33,7 @@ export default function ApplyPage() {
 
       <div className="flex flex-wrap gap-4 mt-12">
         {contactEmail && (
-          <Button variant="primary" href={`mailto:${contactEmail}`}>
+          <Button variant="primary" size="large" href={`mailto:${contactEmail}`}>
             <MailOutlineOutlinedIcon fontSize="inherit" />
             Contact Prof. {contactLabel}
           </Button>

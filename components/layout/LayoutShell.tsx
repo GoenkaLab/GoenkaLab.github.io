@@ -6,7 +6,7 @@ import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { MobileTopBar } from "./MobileTopBar";
 
-export function LayoutShell({ children }: { children: ReactNode }) {
+export function LayoutShell({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { navLayout } = useLabSettings();
   const isTopBar = navLayout === "topbar";
   const shellClassName = [
@@ -25,7 +25,10 @@ export function LayoutShell({ children }: { children: ReactNode }) {
       <MobileTopBar />
 
       <main className={mainClassName}>
-        <div className="main-container main-container-page mx-auto px-4 md:px-8">{children}</div>
+        <div className="main-container main-container-page mx-auto px-4 md:px-8">
+          {children}
+          {footer}
+        </div>
       </main>
     </div>
   );

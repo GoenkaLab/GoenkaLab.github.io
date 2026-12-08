@@ -4,6 +4,7 @@ import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BASE_OPEN_GRAPH, SITE_DESCRIPTION } from "@/lib/siteMetadata";
 import "../styles/globals.css";
 
@@ -85,7 +86,7 @@ export default function RootLayout({
             <Suspense fallback={null}>
               <AccessMonitor />
             </Suspense>
-            <LayoutShell>{children}</LayoutShell>
+            <LayoutShell footer={<SiteFooter />}>{children}</LayoutShell>
           </AppProviders>
         </AppRouterCacheProvider>
       </body>

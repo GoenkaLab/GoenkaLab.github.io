@@ -23,14 +23,13 @@
   {
     "id": "website-publication-intro",
     "name": "publication-intro",
-    "title": "Selected Publications",
-    "description": "Recent work published in top-tier computer architecture and bioinformatics venues."
+    "title": "Selected Publications"
   },
   {
     "id": "website-people-intro",
     "name": "people-intro",
     "title": "Team",
-    "description": "Researchers, students, collaborators, and alumni associated with GoenkaLab."
+    "description": "Researchers, students, and alumni of GoenkaLab."
   },
   {
     "id": "website-teaching-intro",

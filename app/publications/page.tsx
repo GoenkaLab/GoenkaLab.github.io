@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Publications",
   description:
-    "Selected publications from GoenkaLab in top-tier computer architecture and bioinformatics venues.",
+    "Publications from GoenkaLab on computer systems for genomics: hardware accelerators, GPU systems, compilers and clinical sequencing.",
 };
 
 export default function PublicationsPage() {
@@ -22,7 +22,7 @@ export default function PublicationsPage() {
     <div className="animate-fade-in">
       <PageHeader
         title={intro?.title?.trim() || "Selected Publications"}
-        description={intro?.description?.trim() || "Recent work published in top-tier computer architecture and bioinformatics venues."}
+        description={intro?.description?.trim() || undefined}
       />
 
       {scholarUrl && (
