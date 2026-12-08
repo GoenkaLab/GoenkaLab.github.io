@@ -6,6 +6,7 @@ import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BASE_OPEN_GRAPH, SITE_DESCRIPTION } from "@/lib/siteMetadata";
+import { SITE_URL } from "@/lib/siteUrl";
 import "../styles/globals.css";
 
 const inter = Inter({
@@ -30,7 +31,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://goenkalab.github.io"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "GoenkaLab @ Princeton ECE",
     template: "%s | GoenkaLab",
