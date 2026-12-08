@@ -153,7 +153,11 @@ a:hover {
 
 .main-container-page {
   margin-top: 1rem;
-  margin-bottom: 20vh;
+}
+
+/* Space between a page's content and the footer. */
+.page-content {
+  padding-bottom: 5rem;
 }
 
 @media (min-width: 640px) {
@@ -1392,7 +1396,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem 4rem;
-  margin-top: 5rem;
+  margin-top: auto;
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--color-border);
   font-size: 0.95rem;
