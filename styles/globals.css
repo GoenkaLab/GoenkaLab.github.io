@@ -771,6 +771,11 @@ a:hover {
   color: var(--color-accent);
 }
 
+/* "All research" and "All news" on Home, the same size as the intro text. */
+.mono-link.home-section-link {
+  font-size: 1.1rem;
+}
+
 /* Small bordered link, styled like .meta-chip, for project and paper links on Research cards. */
 .link-box {
   display: inline-flex;

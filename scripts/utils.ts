@@ -783,8 +783,11 @@ export function createSyncRunner(config: SyncRunnerConfig): SyncRunner {
       } else {
         switch (descriptor.type) {
           case 'text':
+            // Property text is built segment by segment with the spaces already outside the
+            // emphasis markers, so it skips normalizeMarkdownFormatting: that pass is for page
+            // bodies and can pair the closing * of one italic word with the opening * of the next.
             value = descriptor.markdown ?
-                normalizeMarkdownFormatting(x.markdown(field)) :
+                x.markdown(field).replace(/\u00a0/g, ' ') :
                 descriptor.allowedValues && descriptor.fallback ?
                 normalizeChoice(
                     x.text(field), descriptor.allowedValues as any,

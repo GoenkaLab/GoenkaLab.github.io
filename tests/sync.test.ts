@@ -91,6 +91,19 @@ describe('sync utilities', () => {
     })).toBe('Our [**paper**](https://example.com/paper) *ships today.*')
   })
 
+  it('keeps several italic words in one property intact', () => {
+    expect(getMarkdownText({
+      type: 'rich_text',
+      rich_text: [
+        { plain_text: 'genes, including ', annotations: {} },
+        { plain_text: 'PTPN11', annotations: { italic: true } },
+        { plain_text: ', through an unclear mechanism. In contrast, ', annotations: {} },
+        { plain_text: 'PTPN11', annotations: { italic: true } },
+        { plain_text: ' gain of function', annotations: {} },
+      ],
+    })).toBe('genes, including *PTPN11*, through an unclear mechanism. In contrast, *PTPN11* gain of function')
+  })
+
   it('normalizes markdown spacing quirks that break emphasis rendering', () => {
     expect(normalizeMarkdownFormatting('**We focus on building vertically integrated systems **- from'))
       .toBe('**We focus on building vertically integrated systems** - from')

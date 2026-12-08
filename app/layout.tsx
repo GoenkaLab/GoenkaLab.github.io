@@ -4,6 +4,7 @@ import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
+import { BASE_OPEN_GRAPH, SITE_DESCRIPTION } from "@/lib/siteMetadata";
 import "../styles/globals.css";
 
 const inter = Inter({
@@ -28,12 +29,12 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://goenkalab.github.io"),
   title: {
     default: "GoenkaLab @ Princeton ECE",
     template: "%s | GoenkaLab",
   },
-  description:
-    "Domain-Specific Architecture & Genomics Research at Princeton University",
+  description: SITE_DESCRIPTION,
   keywords: [
     "computer architecture",
     "genomics",
@@ -42,11 +43,10 @@ export const metadata: Metadata = {
     "hardware acceleration",
     "Princeton",
   ],
-  authors: [{ name: "Sneha Goenka", url: "https://goenkalab.princeton.edu" }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "GoenkaLab",
+  authors: [{ name: "Sneha Goenka", url: "https://www.snehagoenka.com/" }],
+  openGraph: BASE_OPEN_GRAPH,
+  twitter: {
+    card: "summary_large_image",
   },
   robots: {
     index: true,

@@ -12,7 +12,7 @@ function SectionHeader({ id, title, href, linkLabel }: { id: string; title: stri
       <h2 id={id} className="font-display text-3xl md:text-4xl leading-tight">
         {title}
       </h2>
-      <Link href={href} className="mono-link">
+      <Link href={href} className="mono-link home-section-link">
         {linkLabel} <ArrowForwardIcon fontSize="inherit" />
       </Link>
     </div>
