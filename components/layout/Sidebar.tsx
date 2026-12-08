@@ -15,7 +15,7 @@ type SidebarContentProps = {
 function SidebarHeader() {
   return (
     <Link href="/">
-      <span className="block text-base font-bold leading-none">GoenkaLab</span>
+      <span className="block text-[1.1rem] font-bold leading-none">GoenkaLab</span>
     </Link>
   );
 }

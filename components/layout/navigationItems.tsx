@@ -22,24 +22,24 @@ export const primaryNavigationItems: readonly NavItem[] = [
     icon: <ScienceOutlinedIcon fontSize="small" />,
   },
   {
+    key: "/news/",
+    label: "News",
+    icon: <NewspaperOutlinedIcon fontSize="small" />,
+  },
+  {
+    key: "/people/",
+    label: "Team",
+    icon: <GroupsOutlinedIcon fontSize="small" />,
+  },
+  {
     key: "/publications/",
     label: "Publications",
     icon: <FeedOutlinedIcon fontSize="small" />,
   },
   {
-    key: "/people/",
-    label: "People",
-    icon: <GroupsOutlinedIcon fontSize="small" />,
-  },
-  {
     key: "/teaching/",
     label: "Teaching",
     icon: <SchoolOutlinedIcon fontSize="small" />,
-  },
-  {
-    key: "/news/",
-    label: "News",
-    icon: <NewspaperOutlinedIcon fontSize="small" />,
   },
   {
     key: "/apply/",

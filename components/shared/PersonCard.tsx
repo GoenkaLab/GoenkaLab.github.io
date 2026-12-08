@@ -25,7 +25,7 @@ const personPositionLabels: Record<PersonPosition, string> = {
   collaborator: "Collaborator",
 };
 
-function displayPosition(person: Person): string {
+export function displayPosition(person: Person): string {
   const label = personPositionLabels[person.position];
   if (person.status === "incoming") return `Incoming ${label}`;
   if (person.status === "alumni") return `Former ${label}`;

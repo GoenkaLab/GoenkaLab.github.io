@@ -5,7 +5,7 @@ export { ExternalLink } from "./ExternalLink";
 export { MarkdownText } from "./MarkdownText";
 export { NewsTimeline } from "./NewsTimeline";
 export { PageHeader } from "./PageHeader";
-export { PersonCard } from "./PersonCard";
+export { PersonCard, displayPosition } from "./PersonCard";
 export { PublicationCard } from "./PublicationCard";
 export { ResearchCard } from "./ResearchCard";
 export { ResearchStrip } from "./ResearchStrip";
