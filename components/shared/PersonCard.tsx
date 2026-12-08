@@ -73,22 +73,12 @@ export function PersonCard({ person, showBio = true }: PersonCardProps) {
 
   return (
     <div className="person-group">
-      <div className="person-photo">
-        {photo ? (
-          <Image
-            src={photo}
-            alt={name}
-            fill
-            className="object-cover"
-            sizes="224px"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center font-bold text-4xl text-muted-foreground">
-            {name.charAt(0)}
-          </div>
-        )}
-        <div className="absolute inset-0 pointer-events-none rounded-full border border-border" />
-      </div>
+      {photo && (
+        <div className="person-photo">
+          <Image src={photo} alt={name} fill className="object-cover" sizes="224px" />
+          <div className="absolute inset-0 pointer-events-none rounded-full border border-border" />
+        </div>
+      )}
 
       <div className="person-content">
         <h3 className="font-semibold mb-1 text-xl leading-none">{name}</h3>
