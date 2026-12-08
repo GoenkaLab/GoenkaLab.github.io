@@ -1,7 +1,6 @@
-import { Button, ExternalLink, MarkdownText, ResearchStrip, displayPosition } from "@/components/shared";
-import { getDirections, getNews, getPeople, getResearch, getWebsiteSection } from "@/lib/data";
+import { Button, ExternalLink, MarkdownText, ResearchStrip } from "@/components/shared";
+import { getDirections, getNews, getResearch, getWebsiteSection } from "@/lib/data";
 import { formatIsoDateLiteral } from "@/lib/date";
-import type { PersonPosition } from "@/lib/schema";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Box } from "@mui/material";
 import Image from "next/image";
@@ -9,21 +8,9 @@ import Link from "next/link";
 
 const HOME_NEWS_COUNT = 4;
 
-// Order current members on Home by role, then as the People page orders them.
-const positionOrder: PersonPosition[] = [
-  "pi",
-  "postdoc",
-  "researchScientist",
-  "phd",
-  "masters",
-  "undergrad",
-  "visiting",
-  "collaborator",
-];
-
 function SectionHeader({ id, title, href, linkLabel }: { id: string; title: string; href: string; linkLabel: string }) {
   return (
-    <div className="flex w-full flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <div className="flex w-full flex-wrap items-baseline gap-x-5 gap-y-2">
       <h2 id={id} className="font-display text-3xl md:text-4xl leading-tight">
         {title}
       </h2>
@@ -66,14 +53,6 @@ export default function HomePage() {
       .map((project) => project.name || project.title),
   }));
   const latestNews = getNews().slice(0, HOME_NEWS_COUNT);
-  const currentMembers = getPeople()
-    .filter((person) => person.status === "current")
-    .map((person, index) => ({ person, index }))
-    .sort(
-      (a, b) =>
-        positionOrder.indexOf(a.person.position) - positionOrder.indexOf(b.person.position) || a.index - b.index,
-    )
-    .map(({ person }) => person);
   const groupPhotoSrc = groupPhotoSection?.files || "https://storage.googleapis.com/lab-website/lab.jpg";
 
   return (
@@ -123,8 +102,8 @@ export default function HomePage() {
       )}
 
       {latestNews.length > 0 && (
-        <section className="home-section" aria-labelledby="home-news-title">
-          <SectionHeader id="home-news-title" title="News" href="/news/" linkLabel="All news" />
+        <section className="home-section home-section-last" aria-labelledby="home-news-title">
+          <SectionHeader id="home-news-title" title="Latest News" href="/news/" linkLabel="All news" />
           <ul className="home-news-list">
             {latestNews.map((item) => (
               <li key={item.id} className="home-news-item">
@@ -140,31 +119,6 @@ export default function HomePage() {
                     <MarkdownText markdown={item.title} inline />
                   )}
                 </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {currentMembers.length > 0 && (
-        <section className="home-section home-section-last" aria-labelledby="home-team-title">
-          <SectionHeader id="home-team-title" title="Team" href="/people/" linkLabel="Meet the team" />
-          <ul className="home-team-grid">
-            {currentMembers.map((person) => (
-              <li key={person.id}>
-                <Link href="/people/" className="home-team-member">
-                  <span className="home-team-photo">
-                    {person.photo ? (
-                      <Image src={person.photo} alt="" fill className="object-cover" sizes="12rem" />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center text-3xl font-bold text-muted-foreground">
-                        {person.name.charAt(0)}
-                      </span>
-                    )}
-                  </span>
-                  <span className="home-team-name">{person.name}</span>
-                  <span className="home-team-role">{displayPosition(person)}</span>
-                </Link>
               </li>
             ))}
           </ul>

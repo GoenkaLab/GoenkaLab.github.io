@@ -2,7 +2,7 @@
   {
     "id": "website-main-intro",
     "name": "main-intro",
-    "description": "We are a research group at [Princeton University](https://www.princeton.edu/) led by Professor [Sneha Goenka](https://www.snehagoenka.com/).\nGoenkaLab accelerates genomic data analysis and bioinformatics workflows through co-designed hardware architectures and algorithms. As sequencing technologies generate data at an unprecedented rate, conventional computing systems struggle to keep pace.\n\nThe lab builds vertically integrated systems, from specialized algorithms to silicon designs, that make large-scale or time-sensitive omics analysis faster, more energy efficient, and practical across datacenters and the edge."
+    "description": "We are a research group at [Princeton University](https://www.princeton.edu/) led by Professor [**Sneha Goenka**](https://www.snehagoenka.com/).\n\nSequencing technologies generate data at an unprecedented rate, and AI models are now central to how it is analyzed, from basecalling raw nanopore signals to calling variants. General-purpose computing systems struggle to keep pace. We accelerate genomic data analysis by co-designing algorithms, software and hardware, for both classical bioinformatics workflows and the AI models that increasingly drive them.\n\n**We focus on building vertically integrated, full-stack solutions**, from specialized algorithms down to novel silicon designs, to make large-scale or time-sensitive omics analysis faster, significantly more energy-efficient, and practical everywhere from datacenters to the bedside and the edge."
   },
   {
     "id": "website-main-join-us",

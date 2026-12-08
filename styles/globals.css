@@ -429,6 +429,12 @@ a:hover {
   color: var(--color-muted-foreground);
 }
 
+/* Bold links in the intro, such as the PI's name, show in the accent blue. */
+.home-intro-text a strong,
+.home-intro-text strong a {
+  color: var(--color-accent);
+}
+
 .home-intro-methods {
   list-style: none;
   margin: 0;
@@ -488,11 +494,11 @@ a:hover {
 
 /* Larger call-to-action buttons, such as Meet the Team and Apply Now on Home. */
 .btn-lg {
-  min-height: 3.25rem;
-  padding: 0.875rem 1.75rem;
+  min-height: 3.75rem;
+  padding: 1rem 2rem;
   gap: 0.625rem;
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -1274,43 +1280,4 @@ a:hover {
 .home-news-title {
   font-size: 1.0625rem;
   line-height: 1.5;
-}
-
-/* Current members on Home. */
-.home-team-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 1.5rem 1.25rem;
-}
-
-.home-team-member {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  color: var(--color-foreground);
-  text-decoration: none;
-}
-
-.home-team-member:hover {
-  color: var(--color-accent);
-}
-
-.home-team-photo {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  margin-bottom: 0.6rem;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-muted);
-}
-
-.home-team-name {
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.home-team-role {
-  font-size: 0.8125rem;
-  color: var(--color-muted-foreground);
 }
