@@ -2,7 +2,7 @@ export { Button } from "./Button";
 export { CourseCard } from "./CourseCard";
 export { DirectionCard } from "./DirectionCard";
 export { ExternalLink } from "./ExternalLink";
-export { HomeHero, type HomeHeroLayout } from "./HomeHero";
+export { HomeHero } from "./HomeHero";
 export { MarkdownText } from "./MarkdownText";
 export { NewsTimeline } from "./NewsTimeline";
 export { PageHeader } from "./PageHeader";

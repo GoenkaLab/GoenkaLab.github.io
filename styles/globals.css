@@ -1029,8 +1029,7 @@ a:hover {
 }
 
 .lab-topbar-wordmark {
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.4rem;
 }
 
 .lab-topbar-nav {
@@ -1282,12 +1281,11 @@ a:hover {
   line-height: 1.5;
 }
 
-/* Home banner: a steel-blue band with the title, opener, buttons and group photo. */
+/* Home banner: a full-width steel-blue band with the title, opener and buttons. */
 .home-hero-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   padding: 2rem;
   background-color: #17384a;
   color: #ffffff;
@@ -1295,27 +1293,18 @@ a:hover {
 
 @media (min-width: 1024px) {
   .home-hero-band {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 3rem;
-    padding: 3.5rem;
-  }
-}
-
-.home-hero-band-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 1024px) {
-  .home-hero-band.home-hero-band-wide {
-    grid-template-columns: minmax(0, 1fr);
     padding: 3rem 3.5rem;
   }
 }
 
-.home-hero-band .home-group-photo-wrapper {
-  box-shadow: none;
+/* The lab name in the sidebar and top bar, in the same serif as the page titles. */
+.lab-wordmark {
+  font-family: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+  font-feature-settings: "ss01", "ss02";
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-accent);
 }
 
 .home-hero-opener {

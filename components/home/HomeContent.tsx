@@ -1,4 +1,4 @@
-import { ExternalLink, HomeHero, MarkdownText, ResearchStrip, type HomeHeroLayout } from "@/components/shared";
+import { ExternalLink, HomeHero, MarkdownText, ResearchStrip } from "@/components/shared";
 import { getDirections, getNews, getResearch, getWebsiteSection } from "@/lib/data";
 import { formatIsoDateLiteral } from "@/lib/date";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -28,7 +28,7 @@ function plainText(markdown?: string): string {
     .trim();
 }
 
-export function HomeContent({ layout = "banner" }: { layout?: HomeHeroLayout }) {
+export function HomeContent() {
   const introSection = getWebsiteSection("main-intro");
   const joinUsSection = getWebsiteSection("main-join-us");
   const groupPhotoSection = getWebsiteSection("main-group-photo");
@@ -57,7 +57,6 @@ export function HomeContent({ layout = "banner" }: { layout?: HomeHeroLayout }) 
     <div className="animate-fade-in">
       <section aria-labelledby="home-intro-title" className="home-section home-section-first">
         <HomeHero
-          layout={layout}
           titleId="home-intro-title"
           title={introTitle}
           introMarkdown={introMarkdown}
