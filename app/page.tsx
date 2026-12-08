@@ -1,9 +1,7 @@
-import { Button, ExternalLink, MarkdownText, ResearchStrip } from "@/components/shared";
+import { ExternalLink, HomeHero, MarkdownText, ResearchStrip } from "@/components/shared";
 import { getDirections, getNews, getResearch, getWebsiteSection } from "@/lib/data";
 import { formatIsoDateLiteral } from "@/lib/date";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { Box } from "@mui/material";
-import Image from "next/image";
 import Link from "next/link";
 
 const HOME_NEWS_COUNT = 4;
@@ -58,40 +56,13 @@ export default function HomePage() {
   return (
     <div className="animate-fade-in">
       <section aria-labelledby="home-intro-title" className="home-section home-section-first">
-        <h1
-          id="home-intro-title"
-          className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.05] mb-6 text-accent"
-        >
-          {introTitle}
-        </h1>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 leading-relaxed text-muted-foreground">
-          <div className="grid grid-cols-1 gap-6 h-fit">
-            <MarkdownText markdown={introMarkdown} className="home-intro-text" preserveLineBreaks />
-            <MarkdownText markdown={joinUsMarkdown} className="home-join-us" preserveLineBreaks />
-            <div className="flex flex-wrap gap-4 my-4 home-button-group">
-              <Button href="/people/" size="large">
-                Meet the Team
-                <ArrowForwardIcon fontSize="inherit" />
-              </Button>
-              <Button href="/apply/" variant="primary" size="large">
-                Apply Now
-                <ArrowForwardIcon fontSize="inherit" />
-              </Button>
-            </div>
-          </div>
-
-          <div>
-            <Box className="home-group-photo-wrapper max-w-2xl lg:max-w-none">
-              <Image
-                src={groupPhotoSrc}
-                alt="GoenkaLab group photo"
-                loading="eager"
-                fill
-                style={{ objectFit: "cover" }}
-              />
-            </Box>
-          </div>
-        </div>
+        <HomeHero
+          titleId="home-intro-title"
+          title={introTitle}
+          introMarkdown={introMarkdown}
+          joinUsMarkdown={joinUsMarkdown}
+          photoSrc={groupPhotoSrc}
+        />
       </section>
 
       {researchItems.length > 0 && (

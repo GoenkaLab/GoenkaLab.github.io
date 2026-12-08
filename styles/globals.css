@@ -1281,3 +1281,80 @@ a:hover {
   font-size: 1.0625rem;
   line-height: 1.5;
 }
+
+/* Home banner: a steel-blue band with the title, opener, buttons and group photo. */
+.home-hero-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  background-color: #17384a;
+  color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .home-hero-band {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3rem;
+    padding: 3.5rem;
+  }
+}
+
+.home-hero-band-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.home-hero-band .home-group-photo-wrapper {
+  box-shadow: none;
+}
+
+.home-hero-opener {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.home-hero-opener a {
+  color: #ffffff;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+}
+
+.home-hero-opener a:hover {
+  color: #a6dcf5;
+}
+
+/* The PI's name stays bold and blue, in a lighter blue that reads on the band. */
+.home-hero-opener a strong {
+  color: #a6dcf5;
+}
+
+.home-intro-rest p + p {
+  margin-top: 1rem;
+}
+
+.btn.btn-on-dark {
+  border-color: rgb(255 255 255 / 0.7);
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.btn.btn-on-dark:hover {
+  border-color: #ffffff;
+  background-color: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+}
+
+.btn.btn-on-dark-primary {
+  border-color: #ffffff;
+  background-color: #ffffff;
+  color: #17384a;
+}
+
+.btn.btn-on-dark-primary:hover {
+  border-color: #ffffff;
+  background-color: #dcecf5;
+  color: #17384a;
+}
